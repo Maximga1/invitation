@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💌 Приглашение для неё</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #fdf2f8 0%, #fce7f3 100%);
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(14px);
+            border-radius: 48px;
+            padding: 32px 24px 40px;
+            box-shadow: 0 30px 70px -15px rgba(236,72,153,0.25);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+            .step.active {
+                display: block;
+            }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fce7f3;
+            color: #be185d;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 18px;
+            border-radius: 100px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(244,114,182,0.2);
+        }
+
+        .hero-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border: 3px solid #fce7f3;
+            box-shadow: 0 8px 24px -6px rgba(236,72,153,0.2);
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1a1a2e;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sub {
+            font-size: 17px;
+            font-weight: 600;
+            color: #be185d;
+            margin-bottom: 6px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 8px 24px -6px rgba(236,72,153,0.4);
+            flex: 1;
+            min-width: 120px;
+        }
+
+            .btn-primary:hover {
+                transform: scale(1.03);
+                box-shadow: 0 12px 32px -8px rgba(236,72,153,0.5);
+            }
+
+            .btn-primary:active {
+                transform: scale(0.97);
+            }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            min-width: 100px;
+        }
+
+            .btn-secondary:hover {
+                background: #e5e7eb;
+            }
+
+        .btn-no {
+            background: #f3f4f6;
+            color: #6b7280;
+            border: 2px solid #e5e7eb;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+            min-width: 120px;
+            position: relative;
+        }
+
+            .btn-no:hover {
+                background: #fee2e2;
+                border-color: #fca5a5;
+                color: #dc2626;
+            }
+
+            .btn-no:active {
+                transform: scale(0.96);
+            }
+
+        .response-msg {
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 20px;
+            font-size: 17px;
+            font-weight: 700;
+            display: none;
+            animation: fadeUp 0.4s ease;
+        }
+
+            .response-msg.show {
+                display: block;
+            }
+
+            .response-msg.yes {
+                background: #ecfdf5;
+                color: #065f46;
+                border: 2px solid #6ee7b7;
+            }
+
+            .response-msg.no {
+                background: #fef2f2;
+                color: #991b1b;
+                border: 2px solid #fca5a5;
+            }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .calendar-wrap {
+            background: #fff;
+            border-radius: 24px;
+            padding: 16px;
+            border: 2px solid #f3e8ff;
+            margin: 12px 0;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+        }
+
+            .calendar-header button {
+                background: none;
+                border: none;
+                font-size: 22px;
+                cursor: pointer;
+                color: #ec4899;
+                padding: 0 8px;
+            }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+
+            .calendar-grid .weekday {
+                font-weight: 600;
+                color: #9ca3af;
+                font-size: 13px;
+                padding: 6px 0;
+            }
+
+            .calendar-grid .day {
+                padding: 8px 0;
+                border-radius: 40px;
+                cursor: pointer;
+                transition: 0.2s;
+                font-weight: 500;
+                background: transparent;
+                border: none;
+                font-size: 15px;
+            }
+
+                .calendar-grid .day:hover {
+                    background: #fce7f3;
+                }
+
+                .calendar-grid .day.selected {
+                    background: #ec4899;
+                    color: #fff;
+                    font-weight: 700;
+                }
+
+                .calendar-grid .day.other-month {
+                    color: #d1d5db;
+                }
+
+                .calendar-grid .day.today {
+                    border: 2px solid #f472b6;
+                }
+
+        .time-selector {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin: 12px 0 8px;
+        }
+
+            .time-selector select {
+                padding: 10px 16px;
+                border-radius: 60px;
+                border: 2px solid #e5e7eb;
+                font-size: 16px;
+                background: #fafafa;
+                font-weight: 600;
+                color: #1f2937;
+            }
+
+                .time-selector select:focus {
+                    outline: none;
+                    border-color: #ec4899;
+                }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .activity-item {
+            background: #fff;
+            border: 2px solid #f3f4f6;
+            border-radius: 20px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+            .activity-item:hover {
+                transform: scale(1.02);
+                border-color: #f9a8d4;
+            }
+
+            .activity-item.selected {
+                border-color: #ec4899;
+                background: #fdf2f8;
+            }
+
+        .final-summary {
+            background: #faf5ff;
+            border-radius: 28px;
+            padding: 20px;
+            border: 2px solid #f3e8ff;
+            margin: 16px 0;
+        }
+
+            .final-summary p {
+                font-size: 16px;
+                margin: 8px 0;
+                color: #374151;
+            }
+
+            .final-summary strong {
+                color: #1a1a2e;
+            }
+
+        .final-photo {
+            width: 100%;
+            border-radius: 24px;
+            margin: 12px 0;
+            max-height: 300px;
+            object-fit: cover;
+            background: #f3f4f6;
+            border: 2px solid #fce7f3;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 12px;
+        }
+
+        .hidden-form {
+            display: none;
+        }
+
+        .send-status {
+            margin: 12px 0;
+            padding: 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: none;
+        }
+
+            .send-status.show {
+                display: block;
+            }
+
+            .send-status.success {
+                background: #ecfdf5;
+                color: #065f46;
+                border: 2px solid #6ee7b7;
+            }
+
+            .send-status.error {
+                background: #fef2f2;
+                color: #991b1b;
+                border: 2px solid #fca5a5;
+            }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px 16px 32px;
+                border-radius: 32px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .hero-photo {
+                width: 90px;
+                height: 90px;
+            }
+
+            .activity-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .btn-primary, .btn-no {
+                font-size: 16px;
+                padding: 12px 24px;
+                min-width: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+
+        <!-- ШАГ 1 -->
+        <div class="step active" data-step="1">
+            <span class="badge">💌 Предложение о встрече</span>
+            <img class="hero-photo" src="photo 1.jpg" alt="Наше фото" />
+            <h1>Пойдёшь гулять со мной <span class="highlight">как будешь в Екб?</span></h1>
+            <p class="sub" style="font-size:20px;">🎉 ну пожалуйста 😊</p>
+            <div class="btn-group">
+                <button class="btn-primary" id="step1Yes">Да</button>
+                <button class="btn-no" id="step1No">Нет</button>
+            </div>
+            <div class="response-msg" id="step1Response"></div>
+            <p style="font-size:13px; color:#9ca3af; margin-top:12px;">Так это выглядит для неё</p>
+        </div>
+
+        <!-- ШАГ 2 -->
+        <div class="step" data-step="2">
+            <span class="badge">📅 И так... Когда ты свободна?</span>
+            <span class="hero-icon">🗓️</span>
+            <h1>Выбери <span class="highlight">дату</span></h1>
+            <div class="calendar-wrap">
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear">Июль 2026</span>
+                    <button id="nextMonth">›</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+            <div style="display:flex; gap:12px; justify-content:center; margin:8px 0;">
+                <button class="btn-secondary" id="clearDate">Очистить</button>
+                <button class="btn-secondary" id="todayDate">Сегодня</button>
+            </div>
+            <div class="time-selector">
+                <select id="hourSelect">
+                    <option value="00">00</option>
+                    <option value="01">01</option>
+                    <option value="02">02</option>
+                    <option value="03">03</option>
+                    <option value="04">04</option>
+                    <option value="05">05</option>
+                    <option value="06">06</option>
+                    <option value="07">07</option>
+                    <option value="08">08</option>
+                    <option value="09">09</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                </select>
+                <span style="font-size:24px; font-weight:300;">:</span>
+                <select id="minuteSelect">
+                    <option value="00">00</option>
+                    <option value="15">15</option>
+                    <option value="30">30</option>
+                    <option value="45">45</option>
+                </select>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-secondary" id="step2Back">← Назад</button>
+                <button class="btn-primary" id="step2Next">Продолжить →</button>
+            </div>
+        </div>
+
+        <!-- ШАГ 3 -->
+        <div class="step" data-step="3">
+            <span class="badge"> Что ты хочешь?</span>
+            <span class="hero-icon">🤔</span>
+            <h1>Выбери что тебе <span class="highlight">в кайф</span></h1>
+            <div class="activity-grid" id="activityGrid">
+                <div class="activity-item" data-value="Пицца">Пицца</div>
+                <div class="activity-item" data-value="Суши">Суши</div>
+                <div class="activity-item" data-value="Шашлык">Шашлык</div>
+                <div class="activity-item" data-value="maybe I am?">maybe I am?</div>
+                <div class="activity-item" data-value="Балтика 0% Грейпфрут">Балтика 0% Грейпфрут</div>
+                <div class="activity-item" data-value="Поездка в кино">Поездка в кино</div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-secondary" id="step3Back">← Назад</button>
+                <button class="btn-primary" id="step3Next">Продолжить →</button>
+            </div>
+            <p style="font-size:13px; color:#9ca3af; margin-top:8px;">Выбери один или несколько вариантов</p>
+        </div>
+
+        <!-- ШАГ 4 -->
+        <div class="step" data-step="4">
+            <span class="badge">🎉 Рад, что не отказалась</span>
+            <span class="hero-icon">❤️</span>
+            <h1><span class="highlight">Приходи ко мне</span></h1>
+            <img class="final-photo" src="photo.jpg" alt="Наше фото" />
+            <div class="final-summary" id="finalSummary"></div>
+            <div id="sendStatus" class="send-status"></div>
+            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-secondary" id="step4Back">← Назад</button>
+                <button class="btn-primary" id="step4Share" style="flex:1;">📤 Поделиться</button>
+                <button class="btn-primary" id="retrySendBtn" style="display:none; flex:1;">🔄 Отправить повторно</button>
+            </div>
+            <p style="font-size:13px; color:#9ca3af; margin-top:12px;">❤️ Спасибо, что согласилась!</p>
+        </div>
+
+    </div>
+
+    <!-- ====== ПРАВИЛЬНЫЙ ENDPOINT ====== -->
+    <form id="resultsForm" class="hidden-form" action="https://formspree.io/f/xykqayaq" method="POST">
+        <input type="text" name="date" id="formDate" />
+        <input type="text" name="time" id="formTime" />
+        <input type="text" name="activities" id="formActivities" />
+        <input type="hidden" name="_subject" value="Новые результаты приглашения!" />
+        <input type="text" name="_gotcha" style="display:none;" />
+    </form>
+
+    <script>
+        (function () {
+            const steps = document.querySelectorAll('.step');
+            let selectedDate = null;
+            let selectedHour = '16';
+            let selectedMinute = '00';
+            let selectedActivities = [];
+            let resultsSent = false;
+
+            function goToStep(n) {
+                steps.forEach(s => s.classList.remove('active'));
+                document.querySelector(`.step[data-step="${n}"]`).classList.add('active');
+                if (n === 2) renderCalendar();
+                if (n === 4) {
+                    renderFinal();
+                    if (!resultsSent) {
+                        sendResults();
+                    }
+                }
+            }
+
+            function sendResults() {
+                const form = document.getElementById('resultsForm');
+                const statusDiv = document.getElementById('sendStatus');
+                const retryBtn = document.getElementById('retrySendBtn');
+
+                const dateVal = document.getElementById('formDate').value;
+                const timeVal = document.getElementById('formTime').value;
+                if (!dateVal || !timeVal) {
+                    statusDiv.className = 'send-status show error';
+                    statusDiv.textContent = '❌ Данные не заполнены. Выбери дату и время.';
+                    retryBtn.style.display = 'none';
+                    return;
+                }
+
+                statusDiv.className = 'send-status show';
+                statusDiv.textContent = '⏳ Отправка...';
+                statusDiv.style.background = '#fef9e7';
+                statusDiv.style.color = '#7d6608';
+                statusDiv.style.border = '2px solid #f9e79f';
+
+                fetch(form.action, {
+                    method: form.method,
+                    body: new FormData(form),
+                    headers: { 'Accept': 'application/json' }
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            resultsSent = true;
+                            statusDiv.className = 'send-status show success';
+                            statusDiv.textContent = '✅ Результаты успешно отправлены! Я скоро увижу их 😊';
+                            retryBtn.style.display = 'none';
+                        } else {
+                            throw new Error('Ошибка отправки');
+                        }
+                    })
+                    .catch(() => {
+                        statusDiv.className = 'send-status show error';
+                        statusDiv.textContent = '❌ Ошибка отправки. Попробуй нажать "Отправить повторно".';
+                        retryBtn.style.display = 'inline-block';
+                    });
+            }
+
+            // ----- Шаг 1 -----
+            const yesBtn = document.getElementById('step1Yes');
+            const noBtn = document.getElementById('step1No');
+            const resp1 = document.getElementById('step1Response');
+            let noClicks = 0;
+
+            yesBtn.addEventListener('click', function () {
+                resp1.className = 'response-msg show yes';
+                resp1.textContent = '❤️ Отлично! Тогда продолжим!';
+                setTimeout(() => goToStep(2), 600);
+            });
+
+            noBtn.addEventListener('click', function () {
+                noClicks++;
+                resp1.className = 'response-msg show no';
+                const msgs = ['😢 Ну давай, подумай ещё...', '😅 Ты серьёзно? Попробуй ещё раз!', '🤔 А может всё-таки согласишься?', '💔 Ладно, ты победил(а)... но я не сдамся!'];
+                resp1.textContent = msgs[Math.min(noClicks - 1, msgs.length - 1)];
+                const rect = noBtn.getBoundingClientRect();
+                const containerRect = document.querySelector('.container').getBoundingClientRect();
+                const maxX = containerRect.width - rect.width - 20;
+                const maxY = containerRect.height - rect.height - 20;
+                const randX = Math.min(Math.max(10, Math.random() * maxX), maxX);
+                const randY = Math.min(Math.max(10, Math.random() * maxY), maxY);
+                noBtn.style.position = 'relative';
+                noBtn.style.left = (randX - (rect.left - containerRect.left)) + 'px';
+                noBtn.style.top = (randY - (rect.top - containerRect.top)) + 'px';
+                noBtn.style.transition = 'left 0.3s, top 0.3s';
+                const texts = ['Ну нет', 'Не соглашусь', 'Нет!', 'Да ну', 'Нееет'];
+                noBtn.textContent = '😅 ' + texts[Math.floor(Math.random() * texts.length)];
+            });
+
+            // ----- Шаг 2 -----
+            document.getElementById('step2Back').addEventListener('click', () => goToStep(1));
+
+            let currentMonth = new Date().getMonth();
+            let currentYear = new Date().getFullYear();
+
+            function renderCalendar() {
+                const grid = document.getElementById('calendarGrid');
+                const monthYear = document.getElementById('monthYear');
+                const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+                monthYear.textContent = months[currentMonth] + ' ' + currentYear;
+                const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+                const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+                const today = new Date();
+                const todayDate = today.getDate();
+                const todayMonth = today.getMonth();
+                const todayYear = today.getFullYear();
+                const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+                let html = '';
+                const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+                let startOffset = (firstDay === 0) ? 6 : firstDay - 1;
+                html += weekdays.map(w => `<div class="weekday">${w}</div>`).join('');
+                for (let i = 0; i < startOffset; i++) {
+                    const prevDay = prevMonthDays - startOffset + i + 1;
+                    html += `<div class="day other-month">${prevDay}</div>`;
+                }
+                for (let d = 1; d <= daysInMonth; d++) {
+                    let cls = 'day';
+                    if (d === todayDate && currentMonth === todayMonth && currentYear === todayYear) cls += ' today';
+                    if (selectedDate && d === selectedDate.getDate() && currentMonth === selectedDate.getMonth() && currentYear === selectedDate.getFullYear()) cls += ' selected';
+                    html += `<div class="${cls}" data-day="${d}">${d}</div>`;
+                }
+                const totalCells = startOffset + daysInMonth;
+                const remaining = (7 - (totalCells % 7)) % 7;
+                for (let d = 1; d <= remaining; d++) {
+                    html += `<div class="day other-month">${d}</div>`;
+                }
+                grid.innerHTML = html;
+                grid.querySelectorAll('.day:not(.other-month)').forEach(el => {
+                    el.addEventListener('click', function () {
+                        const day = parseInt(this.dataset.day);
+                        selectedDate = new Date(currentYear, currentMonth, day);
+                        grid.querySelectorAll('.day').forEach(d => d.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                });
+            }
+
+            document.getElementById('prevMonth').addEventListener('click', function () {
+                currentMonth--;
+                if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+                renderCalendar();
+            });
+            document.getElementById('nextMonth').addEventListener('click', function () {
+                currentMonth++;
+                if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+                renderCalendar();
+            });
+            document.getElementById('clearDate').addEventListener('click', function () {
+                selectedDate = null;
+                renderCalendar();
+            });
+            document.getElementById('todayDate').addEventListener('click', function () {
+                const now = new Date();
+                currentMonth = now.getMonth();
+                currentYear = now.getFullYear();
+                selectedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                renderCalendar();
+            });
+
+            document.getElementById('hourSelect').addEventListener('change', function (e) {
+                selectedHour = e.target.value;
+            });
+            document.getElementById('minuteSelect').addEventListener('change', function (e) {
+                selectedMinute = e.target.value;
+            });
+
+            document.getElementById('step2Next').addEventListener('click', function () {
+                if (!selectedDate) {
+                    alert('Пожалуйста, выбери дату!');
+                    return;
+                }
+                goToStep(3);
+            });
+
+            // ----- Шаг 3 -----
+            const activityItems = document.querySelectorAll('.activity-item');
+            activityItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    this.classList.toggle('selected');
+                    const val = this.dataset.value;
+                    if (this.classList.contains('selected')) {
+                        if (!selectedActivities.includes(val)) selectedActivities.push(val);
+                    } else {
+                        selectedActivities = selectedActivities.filter(v => v !== val);
+                    }
+                });
+            });
+
+            document.getElementById('step3Back').addEventListener('click', () => goToStep(2));
+            document.getElementById('step3Next').addEventListener('click', function () {
+                if (selectedActivities.length === 0) {
+                    alert('Выбери хотя бы одно занятие!');
+                    return;
+                }
+                goToStep(4);
+            });
+
+            // ----- Шаг 4 -----
+            function renderFinal() {
+                const summary = document.getElementById('finalSummary');
+                const dateStr = selectedDate ? selectedDate.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : 'не выбрана';
+                const timeStr = selectedHour + ':' + selectedMinute;
+                const activitiesStr = selectedActivities.length ? selectedActivities.join(', ') : 'не выбрано';
+                summary.innerHTML = `
+                        <p><strong>📅 Дата:</strong> ${dateStr}</p>
+                        <p><strong>⏰ Время:</strong> ${timeStr}</p>
+                        <p><strong>🎉 То что ты захотела ❤️:</strong> ${activitiesStr}</p>
+                        <p style="margin-top:12px; font-size:18px; color:#be185d;">❤️ Я очень рад!</p>
+                    `;
+                document.getElementById('formDate').value = dateStr;
+                document.getElementById('formTime').value = timeStr;
+                document.getElementById('formActivities').value = activitiesStr;
+            }
+
+            document.getElementById('step4Back').addEventListener('click', function () {
+                goToStep(3);
+            });
+
+            document.getElementById('step4Share').addEventListener('click', function () {
+                const url = window.location.href;
+                if (navigator.share) {
+                    navigator.share({ title: 'Приглашение на свидание', text: 'Посмотри, какое красивое приглашение! 💌', url: url })
+                        .catch(() => { });
+                } else {
+                    navigator.clipboard.writeText(url)
+                        .then(() => {
+                            alert('Ссылка скопирована! Отправь её кому хочешь.');
+                        })
+                        .catch(() => {
+                            alert('Скопируй ссылку из адресной строки вручную.');
+                        });
+                }
+            });
+
+            document.getElementById('retrySendBtn').addEventListener('click', function () {
+                sendResults();
+            });
+
+            // Инициализация
+            renderCalendar();
+            const now = new Date();
+            document.getElementById('hourSelect').value = String(now.getHours()).padStart(2, '0');
+            document.getElementById('minuteSelect').value = String(Math.round(now.getMinutes() / 15) * 15).padStart(2, '0');
+            selectedHour = document.getElementById('hourSelect').value;
+            selectedMinute = document.getElementById('minuteSelect').value;
+        })();
+    </script>
+</body>
+</html>
